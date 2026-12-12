@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+artifacts/
+data/synthetic/
+config/settings.yaml
+.venv/
+.pytest_cache/

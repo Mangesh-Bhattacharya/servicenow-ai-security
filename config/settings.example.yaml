@@ -1,0 +1,19 @@
+# Copy to config/settings.yaml and edit. Secrets NEVER go here — they are read
+# from environment variables named below.
+
+servicenow:
+  mode: mock                       # mock | rest
+  instance_url: ""                 # e.g. https://dev123456.service-now.com  (rest mode)
+  oauth_token_env: SN_OAUTH_TOKEN  # export a least-privilege PDI bearer token here
+  table: sn_si_incident
+
+llm:
+  provider: offline                # offline | anthropic
+  model: claude-opus-4-8
+  api_key_env: ANTHROPIC_API_KEY
+  max_tokens: 700
+  max_alert_chars: 4000
+
+model_dir: artifacts
+audit_log: artifacts/audit.log.jsonl
+runbook_dir: data/runbooks
