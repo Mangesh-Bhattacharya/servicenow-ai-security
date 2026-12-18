@@ -24,7 +24,7 @@ class RunbookRAG:
 
     def _load(self) -> None:
         files = sorted(self.dir.glob("*.md")) if self.dir.exists() else []
-        self.docs = [(f.stem, f.read_text()) for f in files]
+        self.docs = [(f.stem, f.read_text(encoding="utf-8")) for f in files]
         if self.docs:
             self._vec = TfidfVectorizer(stop_words="english", max_features=4000)
             self._mat = self._vec.fit_transform([d[1] for d in self.docs])

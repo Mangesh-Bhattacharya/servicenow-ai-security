@@ -43,7 +43,7 @@ class Settings:
     def load(cls, path: Optional[str] = None) -> "Settings":
         s = cls()
         if path and Path(path).exists():
-            raw = yaml.safe_load(Path(path).read_text()) or {}
+            raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
             if "servicenow" in raw:
                 s.servicenow = ServiceNowConfig(**{**s.servicenow.__dict__, **raw["servicenow"]})
             if "llm" in raw:

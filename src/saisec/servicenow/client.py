@@ -40,7 +40,7 @@ class MockServiceNowClient(ServiceNowClient):
         self._writes: list[dict] = []   # captured so tests can assert write-back
 
     def fetch_open_incidents(self, limit: int = 100) -> list[SecurityIncident]:
-        rows = json.loads(self.data_path.read_text())
+        rows = json.loads(self.data_path.read_text(encoding="utf-8"))
         return [SecurityIncident.model_validate(r) for r in rows[:limit]]
 
     def update_incident(self, sys_id: str, fields: dict) -> bool:

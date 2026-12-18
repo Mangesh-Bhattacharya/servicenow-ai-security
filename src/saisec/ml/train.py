@@ -74,7 +74,7 @@ def main(model_dir: str = "artifacts", n: int = 600, seed: int = 1337) -> dict:
         },
     }
     Path(model_dir).mkdir(parents=True, exist_ok=True)
-    Path(f"{model_dir}/metrics.json").write_text(json.dumps(metrics, indent=2))
+    Path(f"{model_dir}/metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return metrics
 
 
