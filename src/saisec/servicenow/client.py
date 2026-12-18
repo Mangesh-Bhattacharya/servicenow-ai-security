@@ -114,4 +114,4 @@ def _from_sn_record(rec: dict) -> SecurityIncident:
 def get_client(settings: Settings) -> ServiceNowClient:
     if settings.servicenow.mode == "rest":
         return RestServiceNowClient(settings)
-    return MockServiceNowClient()
+    return MockServiceNowClient(settings.data_path)

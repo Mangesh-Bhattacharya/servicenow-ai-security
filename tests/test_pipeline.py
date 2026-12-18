@@ -1,4 +1,4 @@
-"""Smoke + behavior tests. Run: pytest -q  (from repo root, with models trained)."""
+"""Smoke + behavior tests. Run: pytest -q  (from repo root; self-contained)."""
 import os
 import sys
 
@@ -79,9 +79,20 @@ def test_dataset_deterministic():
     assert [i.u_c2_agent for i in a] == [i.u_c2_agent for i in b]
 
 
-def test_pipeline_end_to_end():
-    # Requires trained models in artifacts/ and seeded data.
+def test_pipeline_end_to_end(tmp_path):
+    # Self-contained: train the three models into a temp dir on synthetic
+    # data so a fresh clone passes with no pre-trained artifacts/ present.
+    from saisec.ml.train import main as train_main
+    from saisec.servicenow.mock_data import write_dataset
+
+    model_dir = tmp_path / "artifacts"
+    train_main(model_dir=str(model_dir), n=300)
+    data_path = tmp_path / "incidents.json"
+    write_dataset(path=str(data_path), n=50)
     s = Settings.load("config/settings.example.yaml")
+    s.model_dir = str(model_dir)
+    s.audit_log = str(model_dir / "audit.log.jsonl")
+    s.data_path = str(data_path)
     from saisec.pipeline import TriagePipeline
     pipe = TriagePipeline(s)
     results = pipe.run(limit=25)

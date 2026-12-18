@@ -37,6 +37,7 @@ class Settings:
     model_dir: str = "artifacts"
     audit_log: str = "artifacts/audit.log.jsonl"
     runbook_dir: str = "data/runbooks"
+    data_path: str = "data/synthetic/incidents.json"  # mock-mode incidents
 
     @classmethod
     def load(cls, path: Optional[str] = None) -> "Settings":
@@ -47,7 +48,7 @@ class Settings:
                 s.servicenow = ServiceNowConfig(**{**s.servicenow.__dict__, **raw["servicenow"]})
             if "llm" in raw:
                 s.llm = LLMConfig(**{**s.llm.__dict__, **raw["llm"]})
-            for k in ("model_dir", "audit_log", "runbook_dir"):
+            for k in ("model_dir", "audit_log", "runbook_dir", "data_path"):
                 if k in raw:
                     setattr(s, k, raw[k])
         return s
