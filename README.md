@@ -1,7 +1,5 @@
 # saisec — ServiceNow AI-Security Triage & Enrichment
 
-[![CI](https://github.com/Mangesh-Bhattacharya/servicenow-ai-security/actions/workflows/ci.yml/badge.svg)](https://github.com/Mangesh-Bhattacharya/servicenow-ai-security/actions/workflows/ci.yml)
-
 A defensive security-operations prototype: it ingests **ServiceNow Security
 Incident Response (SIR)** records, enriches them, scores them with machine
 learning, and produces **LLM-assisted triage recommendations** with explicit
@@ -37,10 +35,8 @@ python -m saisec.cli audit-verify    # check the decision audit chain
 pytest -q                            # 8 tests, self-contained (trains into a temp dir)
 ```
 
-Tested in CI on Windows, Linux, and macOS with Python 3.11 and 3.12,
-plus lint, dependency audit, and secret scanning. See
-[CONTRIBUTING.md](CONTRIBUTING.md) to run it yourself and
-[SECURITY.md](SECURITY.md) to report a guardrail bypass.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to run it yourself on Windows,
+Linux, or macOS, and [SECURITY.md](SECURITY.md) to report a guardrail bypass.
 
 ---
 
