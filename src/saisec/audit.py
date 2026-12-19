@@ -32,7 +32,7 @@ class AuditLog:
         if not self.path.exists():
             return GENESIS
         last = GENESIS
-        for line in self.path.read_text().splitlines():
+        for line in self.path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 last = json.loads(line)["entry_hash"]
         return last
@@ -48,7 +48,7 @@ class AuditLog:
         }
         payload = json.dumps(body, sort_keys=True)
         body["entry_hash"] = _hash(prev, payload)
-        with self.path.open("a") as f:
+        with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(body) + "\n")
         return body["entry_hash"]
 
@@ -57,7 +57,7 @@ class AuditLog:
         if not self.path.exists():
             return True, None
         prev = GENESIS
-        for idx, line in enumerate(self.path.read_text().splitlines()):
+        for idx, line in enumerate(self.path.read_text(encoding="utf-8").splitlines()):
             if not line.strip():
                 continue
             rec = json.loads(line)

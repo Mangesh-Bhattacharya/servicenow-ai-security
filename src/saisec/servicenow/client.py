@@ -40,7 +40,7 @@ class MockServiceNowClient(ServiceNowClient):
         self._writes: list[dict] = []   # captured so tests can assert write-back
 
     def fetch_open_incidents(self, limit: int = 100) -> list[SecurityIncident]:
-        rows = json.loads(self.data_path.read_text())
+        rows = json.loads(self.data_path.read_text(encoding="utf-8"))
         return [SecurityIncident.model_validate(r) for r in rows[:limit]]
 
     def update_incident(self, sys_id: str, fields: dict) -> bool:
@@ -114,4 +114,4 @@ def _from_sn_record(rec: dict) -> SecurityIncident:
 def get_client(settings: Settings) -> ServiceNowClient:
     if settings.servicenow.mode == "rest":
         return RestServiceNowClient(settings)
-    return MockServiceNowClient()
+    return MockServiceNowClient(settings.data_path)

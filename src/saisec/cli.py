@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 
 from .config import Settings
 
@@ -87,6 +88,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None):
+    # Windows stdout defaults to cp1252, which cannot encode the symbols
+    # printed by `run` (warning sign, arrow) and crashes the CLI there.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     args = build_parser().parse_args(argv)
     args.fn(args)
 

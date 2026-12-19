@@ -27,13 +27,16 @@ dispositions, and every automated decision is logged in a tamper-evident chain.
 pip install -r requirements.txt
 cp config/settings.example.yaml config/settings.yaml
 
-export PYTHONPATH=src
+export PYTHONPATH=src                # Windows PowerShell: $env:PYTHONPATH = "src"
 python -m saisec.cli seed            # 600 synthetic SIR incidents
 python -m saisec.cli train           # fit + persist 3 ML models (prints metrics)
 python -m saisec.cli run --top 10    # ranked triage queue
 python -m saisec.cli audit-verify    # check the decision audit chain
-pytest -q                            # 6 tests
+pytest -q                            # 8 tests, self-contained (trains into a temp dir)
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to run it yourself on Windows,
+Linux, or macOS, and [SECURITY.md](SECURITY.md) to report a guardrail bypass.
 
 ---
 

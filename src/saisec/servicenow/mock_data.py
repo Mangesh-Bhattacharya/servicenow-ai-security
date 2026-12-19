@@ -174,7 +174,7 @@ def generate(n: int = 600, seed: int = 1337) -> list[SecurityIncident]:
 def write_dataset(path: str = "data/synthetic/incidents.json", n: int = 600, seed: int = 1337) -> int:
     incs = generate(n, seed)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps([json.loads(i.model_dump_json()) for i in incs], indent=2))
+    Path(path).write_text(json.dumps([json.loads(i.model_dump_json()) for i in incs], indent=2), encoding="utf-8")
     return len(incs)
 
 
