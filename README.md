@@ -96,9 +96,15 @@ line can carry an indirect prompt-injection against the summarizing LLM. The
 defense never relies on the model resisting injection unaided:
 
 1. **Detect** — patterns for instruction-override, role/system spoofing, tool/format
-   manipulation, and "close this ticket / don't alert" directives.
-2. **Neutralize** control tokens (`<|im_start|>`, `[INST]`, `<<SYS>>`, …).
-3. **Redact PII** (SSN, card-like, email, phone) before anything crosses the boundary.
+   manipulation, and "close this ticket / don't alert" directives. Matching runs on a
+   normalized copy (NFKC, Cyrillic/Greek confusables folded, invisible and Unicode Tag
+   characters decoded), so Unicode obfuscation cannot hide a directive.
+2. **Neutralize** control tokens (`<|im_start|>`, `[INST]`, `<<SYS>>`, …), strip
+   invisible characters, and neutralize copies of the fence sentinels themselves so
+   alert text cannot forge the end of the data block.
+3. **Redact secrets and PII** (GitHub/OpenAI/Anthropic/AWS key formats, bearer tokens,
+   private-key headers, SSN, card-like, email, phone) before anything crosses the
+   boundary.
 4. **Fence** the content between sentinels; the system prompt declares runbooks +
    structured enrichment authoritative and the fenced block inert data.
 
